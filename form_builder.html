@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+ <link rel="stylesheet" href="form_builder.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Arvesta Form Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+body{background:#f6f8fc;display:flex;height:100vh}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:320px;background:#fff;border-right:1px solid #e6eaf2;
+  padding:20px;overflow:auto
+}
+
+/* SWITCH */
+.top-switch{
+  display:flex;background:#f2f4f8;border-radius:14px;padding:5px;margin-bottom:25px
+}
+.top-switch button{
+  flex:1;padding:10px;border:none;border-radius:12px;
+  background:transparent;font-weight:600;font-size:15px;cursor:pointer
+}
+.top-switch .active{
+  background:#fff;border:2px solid #000;
+}
+
+/* FIELD TYPES */
+.title-small{
+  font-size:13px;font-weight:700;color:#64748b;margin-bottom:12px
+}
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px
+}
+.box{
+  border:1px solid #e6eaf2;border-radius:14px;padding:16px;
+  text-align:center;cursor:pointer;background:#fff
+}
+.box:hover{box-shadow:0 4px 10px rgba(0,0,0,0.05)}
+.icon{
+  width:42px;height:42px;border-radius:10px;margin:auto;margin-bottom:8px;
+  display:flex;align-items:center;justify-content:center;color:#fff
+}
+.box span{font-weight:600;color:#334155;font-size:14px}
+
+/* ===== SETTINGS ===== */
+.settings{display:none}
+.settings textarea{
+  width:100%;height:110px;border:1px solid #e6eaf2;
+  border-radius:12px;padding:12px;margin-top:10px
+}
+.colors{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.c{
+  width:36px;height:36px;border-radius:50%;
+  cursor:pointer;border:4px solid transparent
+}
+.c.active{border:4px solid #000}
+
+/* ===== RIGHT ===== */
+.main{flex:1;padding:30px;overflow:auto}
+.form-title{font-size:24px;font-weight:700;margin-bottom:20px}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+  <div class="top-switch">
+    <button id="fieldsBtn" class="active">Fields</button>
+    <button id="settingsBtn">Settings</button>
+  </div>
+
+  <!-- FIELDS PANEL -->
+<div id="fieldsPanel">
+  <div class="title-small">FIELD TYPES</div>
+  <div class="grid">
+
+    <div class="box" onclick="createField('Short Text')">
+      <div class="icon" style="background:#eef2ff;color:#4f46e5">T</div>
+      <span>Short Text</span>
+    </div>
+
+    <div class="box" onclick="createField('Long Text')">
+      <div class="icon" style="background:#f3e8ff;color:#9333ea">≡</div>
+      <span>Long Text</span>
+    </div>
+
+    <div class="box" onclick="createField('Number')">
+      <div class="icon" style="background:#ffe4e6;color:#e11d48">#</div>
+      <span>Number</span>
+    </div>
+
+    <div class="box" onclick="createField('Email')">
+      <div class="icon" style="background:#e0f2fe;color:#0284c7">@</div>
+      <span>Email</span>
+    </div>
+
+    <div class="box" onclick="createField('Phone')">
+      <div class="icon" style="background:#fff7ed;color:#ea580c">☎</div>
+      <span>Phone</span>
+    </div>
+
+    <div class="box" onclick="createField('Date')">
+      <div class="icon" style="background:#fee2e2;color:#dc2626">📅</div>
+      <span>Date</span>
+    </div>
+
+    <div class="box" onclick="createField('Time')">
+      <div class="icon" style="background:#e0f2fe;color:#0284c7">⏰</div>
+      <span>Time</span>
+    </div>
+
+    <div class="box" onclick="createField('Checkbox')">
+      <div class="icon" style="background:#dcfce7;color:#16a34a">✔</div>
+      <span>Checkbox</span>
+    </div>
+
+    <div class="box" onclick="createField('Single Choice')">
+      <div class="icon" style="background:#e0e7ff;color:#4f46e5">◉</div>
+      <span>Single Choice</span>
+    </div>
+
+    <div class="box" onclick="createField('Dropdown')">
+      <div class="icon" style="background:#f3e8ff;color:#9333ea">≣</div>
+      <span>Dropdown</span>
+    </div>
+
+    <div class="box" onclick="createField('File Upload')">
+      <div class="icon" style="background:#f1f5f9;color:#334155">⤴</div>
+      <span>File Upload</span>
+    </div>
+
+    <div class="box" onclick="createField('Rating')">
+      <div class="icon" style="background:#fef9c3;color:#f59e0b">★</div>
+      <span>Rating</span>
+    </div>
+
+    <div class="box" onclick="createField('Yes / No')">
+      <div class="icon" style="background:#dcfce7;color:#16a34a">👁</div>
+      <span>Yes / No</span>
+    </div>
+
+    <div class="box" onclick="createField('Website URL')">
+      <div class="icon" style="background:#e0f2fe;color:#0284c7">🔗</div>
+      <span>Website URL</span>
+    </div>
+
+    <div class="box" onclick="createField('Address')">
+      <div class="icon" style="background:#ffedd5;color:#f97316">📍</div>
+      <span>Address</span>
+    </div>
+
+  </div>
+</div>
+
+
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settingsPanel" class="settings">
+    <div class="title-small">DESCRIPTION</div>
+    <textarea placeholder="Add a description..."></textarea>
+
+    <div class="title-small" style="margin-top:20px">THEME COLOR</div>
+    <div class="colors">
+      <div class="c active" style="background:#6366f1" onclick="pick(this,'#6366f1')"></div>
+      <div class="c" style="background:#8b5cf6" onclick="pick(this,'#8b5cf6')"></div>
+      <div class="c" style="background:#ec4899" onclick="pick(this,'#ec4899')"></div>
+      <div class="c" style="background:#ef4444" onclick="pick(this,'#ef4444')"></div>
+      <div class="c" style="background:#f59e0b" onclick="pick(this,'#f59e0b')"></div>
+      <div class="c" style="background:#22c55e" onclick="pick(this,'#22c55e')"></div>
+      <div class="c" style="background:#14b8a6" onclick="pick(this,'#14b8a6')"></div>
+      <div class="c" style="background:#3b82f6" onclick="pick(this,'#3b82f6')"></div>
+      <div class="c" style="background:#475569" onclick="pick(this,'#475569')"></div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+fieldsBtn.onclick=()=>{
+  fieldsBtn.classList.add("active");
+  settingsBtn.classList.remove("active");
+  fieldsPanel.style.display="block";
+  settingsPanel.style.display="none";
+}
+settingsBtn.onclick=()=>{
+  settingsBtn.classList.add("active");
+  fieldsBtn.classList.remove("active");
+  fieldsPanel.style.display="none";
+  settingsPanel.style.display="block";
+}
+
+function pick(el,color){
+  document.querySelectorAll(".c").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+  document.querySelector(".form-title").style.color=color;
+}
+</script>
+
+<!-- MAIN RIGHT SIDE -->
+<div class="main">
+
+  <div class="form-scroll">
+
+    <!-- FORM CONTAINER -->
+    <form id="myForm" class="form-wrapper">
+
+      <!-- TITLE -->
+      <input id="formTitle" class="form-title-input" value="Untitled Form" />
+
+      <!-- DESCRIPTION -->
+      <textarea id="formDesc" class="form-desc-input" placeholder="Form description..."></textarea>
+
+      <!-- FIELDS AREA -->
+      <div id="formFields"></div>
+
+      <!-- SUBMIT BUTTON -->
+       <button type="button" id="saveToFirebase"
+  style="background:#6366f1;color:white;padding:10px 20px;border:none;border-radius:8px;margin-bottom:10px;">
+  Save Form
+</button>
+
+      
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+window.addEventListener("DOMContentLoaded", function(){
+
+  const canvas = document.getElementById("formFields");
+
+  // Create Field
+  window.createField = function(type){
+    const card = document.createElement("div");
+    card.className = "field-card";
+    card.setAttribute("data-type", type);
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${type}</strong>
+        <button type="button" onclick="this.closest('.field-card').remove()">🗑</button>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <input placeholder="Field label" class="label-input">
+        <input placeholder="Placeholder text" class="placeholder-input">
+      </div>
+
+      <label style="margin-top:10px;display:block">
+        <input type="checkbox" class="required-input"> Required
+      </label>
+    `;
+
+    canvas.appendChild(card);
+  };
+
+});
+</script>
+<script type="module" src="form_builder.js"></script>
+</body>
+</html>

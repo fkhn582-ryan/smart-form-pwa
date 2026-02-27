@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Arvesta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+
+    body.auth {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color:#333;
+    }
+
+    .auth-container {
+      background:white;
+      padding:45px 30px;
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      width:100%;
+      max-width:400px;
+      text-align:center;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .auth-container h2 { font-size:2rem; margin-bottom:25px; color:#1e3c72; }
+    .auth-container form { display:flex; flex-direction:column; gap:18px; }
+    .auth-container input {
+      padding:12px 15px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      font-size:1rem;
+      transition:0.3s;
+    }
+    .auth-container input:focus {
+      outline:none;
+      border-color:#00aaff;
+      box-shadow:0 0 5px rgba(0,170,255,0.3);
+    }
+    .btn {
+      background:#00aaff;
+      color:white;
+      padding:12px 0;
+      border:none;
+      border-radius:6px;
+      font-weight:600;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .btn:hover { background:#0077cc; }
+    .switch {
+      margin-top:18px;
+      font-size:0.95rem;
+      color:#555;
+    }
+    .switch a {
+      color:#00aaff;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+    .switch a:hover { color:#0077cc; }
+    @keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: translateY(0);} }
+    @media (max-width:480px) { .auth-container { padding:35px 20px; } }
+  </style>
+</head>
+<body class="auth">
+  <div class="auth-container">
+    <h2>Login to Arvesta</h2>
+
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <p class="switch">
+      Don't have an account? <a href="signup.html">Sign Up</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } 
+      from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBixlcdLhBvX6h9tSrgRKb2920PRZEf-gk",
+      authDomain: "smart-form-19bbb.firebaseapp.com",
+      projectId: "smart-form-19bbb",
+      storageBucket: "smart-form-19bbb.appspot.com",
+      messagingSenderId: "191243663474",
+      appId: "1:191243663474:web:4d654b519e098d1c372aeb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password) {
+        alert("Please fill in all fields");
+        return;
+      }
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          localStorage.setItem("loggedIn", "true");
+          window.location.href = "dashboard.html";
+        })
+        .catch(error => alert(error.message));
+    });
+  </script>
+</body>
+</html>

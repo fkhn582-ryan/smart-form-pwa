@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Preview</title>
+
+  <!-- Tailwind (optional) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JS File -->
+  <script type="module" src="preview.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h1 id="previewTitle" class="text-2xl font-bold mb-2"></h1>
+    <p id="previewDesc" class="text-gray-600 mb-4"></p>
+
+    <!-- Share Section -->
+    <div id="shareSection" class="hidden mb-6 bg-gray-50 p-4 rounded-lg">
+      <p class="font-semibold mb-2">Share this form</p>
+
+      <div class="flex gap-2">
+        <input type="text" id="shareLink"
+          class="flex-1 border px-3 py-2 rounded-lg"
+          readonly />
+
+        <button id="copyBtn"
+          class="bg-indigo-600 text-white px-4 rounded-lg">
+          Copy
+        </button>
+
+        <button id="whatsappShare"
+          class="bg-green-500 text-white px-4 rounded-lg">
+          WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="previewForm" class="space-y-4">
+      <button type="submit"
+        class="bg-indigo-600 text-white px-6 py-2 rounded-lg w-full">
+        Submit
+      </button>
+    </form>
+
+  </div>
+
+</body>
+</html>

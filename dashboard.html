@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Forms Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="dashboard.css" />
+
+  <!-- QR Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>Forms</h1>
+      <p>Create and manage your smart forms</p>
+    </div>
+    <button id="newFormBtn" class="new-btn">+ New Form</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+
+    <div class="card blue">
+      <h3>Total Forms</h3>
+      <h2 id="totalForms">0</h2>
+    </div>
+
+    <div class="card green">
+      <h3>Active Forms</h3>
+      <h2 id="activeForms">0</h2>
+    </div>
+
+    <div class="card yellow">
+      <h3>Total Responses</h3>
+      <h2 id="totalResponses">0</h2>
+    </div>
+
+    <div class="card pink">
+      <h3>Created This Week</h3>
+      <h2 id="weekForms">0</h2>
+    </div>
+
+  </div>
+
+  <!-- SEARCH -->
+  <input 
+    type="text" 
+    id="searchInput" 
+    class="search" 
+    placeholder="Search forms..."
+  />
+
+  <!-- FORMS LIST -->
+  <div id="formsList" class="forms-list"></div>
+
+</div>
+
+<!-- ========================= -->
+<!-- QR MODAL -->
+<!-- ========================= -->
+
+<!-- ========================= -->
+<!-- QR MODAL -->
+<!-- ========================= -->
+
+<div id="qrModal" class="qr-modal">
+  <div class="qr-content">
+
+    <span id="closeQr" class="close-btn">&times;</span>
+
+    <!-- FORM TITLE -->
+    <h3 id="qrFormTitle">Share Form</h3>
+
+    <!-- QR CODE -->
+    <canvas id="modalQr"></canvas>
+
+    <!-- LINK BOX -->
+    <div class="qr-link-box">
+      <input type="text" id="qrLinkInput" readonly />
+      <button id="copyBtn" class="copy-btn">Copy</button>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="qr-actions">
+      <button id="shareBtn" class="share-btn">Share</button>
+      <button id="downloadBtn" class="download-btn">Download</button>
+    </div>
+
+  </div>
+</div>
+<!-- JS -->
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
